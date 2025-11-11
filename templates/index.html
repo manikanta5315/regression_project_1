@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+</head>
+<body>
+    <h2>Enter House Details</h2>
+    <form action="/predict" method="post">
+        <label>Housing Median Age:</label><br>
+        <input type="number" name="housing_median_age" step="any"><br>
+
+        <label>Total Rooms:</label><br>
+        <input type="number" name="total_rooms" step="any"><br>
+
+        <label>Population:</label><br>
+        <input type="number" name="population" step="any"><br>
+
+        <label>Households:</label><br>
+        <input type="number" name="households" step="any"><br>
+
+        <label>Median Income:</label><br>
+        <input type="number" name="median_income" step="any"><br>
+
+        <label>Ocean Proximity:</label><br>
+        <input type="text" name="ocean_proximity"><br>
+
+        <label>Latitude:</label><br>
+        <input type="number" name="latitude" step="any"><br>
+
+        <label>Longitude:</label><br>
+        <input type="number" name="longitude" step="any"><br><br>
+
+        <input type="submit" value="Predict Price">
+    </form>
+
+    {% if prediction %}
+        <h3>Predicted Price: {{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>
