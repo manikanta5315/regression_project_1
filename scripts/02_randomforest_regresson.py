@@ -1,6 +1,6 @@
 import os
 os.getcwd()
-os.chdir("D:/learning_python")
+os.chdir("D:/regression_project_1")
 os.listdir()
 
 import pandas as pd
@@ -19,7 +19,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import GridSearchCV
 from sklearn.metrics import mean_squared_error, r2_score
 
-data = pd.read_excel(r"housing_V1.xlsx")
+data = pd.read_excel(r"D:/regression_project_1/data/housing_V1.xlsx")
 pd.set_option("display.max_columns", None)
 data.head()
 
@@ -257,18 +257,31 @@ print(f"mse: {mse}, \n, r2: {r2}, \n,rmse: {rmse}")
 
 # saving this to a pickle file-------------------------------------
 
+import os
 import joblib
 
-joblib.dump(model, 'model.pkl')
+# to keep pkl files in artifacts folder
+os.makedirs('artifacts', exist_ok=True)
+
+joblib.dump(best_model, 'artifacts/model.pkl')
+joblib.dump(label_encoder, 'artifacts/encoder.pkl')
+joblib.dump(scaling, 'artifacts/scaler.pkl')
+joblib.dump(pca, 'artifacts/pca.pkl')
+ 
+print("✅ All artifacts saved successfully in the 'artifacts/' folder!")
+
+
+
+print("\n✅ Files saved successfully in:", os.path.abspath('artifacts'))
+print("📂 Contents of artifacts folder:")
+print(os.listdir('artifacts'))
 
 
 
 
-
-
-
-
-
+import shutil
+shutil.make_archive('artifacts', 'zip', 'artifacts')
+print("✅ artifacts.zip recreated successfully!")
 
 
 
